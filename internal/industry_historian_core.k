@@ -1,4 +1,4 @@
-namespace core;
+namespace industry_historian_core;
 
 import std;
 

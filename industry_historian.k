@@ -1,7 +1,7 @@
 namespace industry_historian;
 
 import std;
-import .internal.core;
+import .internal.industry_historian_core;
 
 struct SeriesStore {
     n:    i64     = 0,
@@ -49,5 +49,5 @@ fn query_series(s: SeriesStore&, t_start: i64, t_end: i64) -> SeriesAgg {
     if cnt == 0 {
         return SeriesAgg { ok: false, rc: 2, .. };
     }
-    return SeriesAgg { ok: true, rc: 0, valid_count: cnt, min_val: mn, max_val: mx, avg_val: core::safe_avg(sum, cnt) };
+    return SeriesAgg { ok: true, rc: 0, valid_count: cnt, min_val: mn, max_val: mx, avg_val: industry_historian_core::safe_avg(sum, cnt) };
 }
