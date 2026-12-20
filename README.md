@@ -1,6 +1,6 @@
 # k-industry-historian
 
-K1848 · 历史测点存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1848 · 历史测点存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 工业历史测点时序查询与区间统计，自动跳过时间窗内的缺测/坏质量样本并计算有效样本均值与极值，拒绝倒置时间窗或无有效样本。
 
@@ -11,7 +11,7 @@ K1848 · 历史测点存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_historian;`：
 
 ```sh
-k add kense-labs/k-industry-historian --version "^0.1.0"
+k add kense-labs/k-industry-historian --version "^0.1.1"
 k lock
 k audit
 ```
