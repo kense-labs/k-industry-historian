@@ -12,5 +12,10 @@ fn main() {
     let bad = industry_historian::query_series(s, 30, 10);
     assert(!bad.ok && bad.rc == 1);
     assert(industry_historian::historian_diagnostic(bad.rc) == "inverted_time_window");
+
+    let b2 = industry_historian::query_series(s, 100, 200);
+    assert(!b2.ok && b2.rc == 2);
+    assert(industry_historian::historian_diagnostic(0) == "ok");
+    assert(industry_historian::historian_diagnostic(2) == "no_valid_samples_in_window");
     print("E2E OK");
 }
