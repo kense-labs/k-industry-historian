@@ -19,13 +19,13 @@ struct SeriesAgg {
     avg_val:     i64  = 0,
 }
 
-fn historian_diagnostic(rc: i64) -> const u8[:] {
+inline fn historian_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "inverted_time_window"; }
     return "no_valid_samples_in_window";
 }
 
-fn query_series(s: SeriesStore&, t_start: i64, t_end: i64) -> SeriesAgg {
+inline fn query_series(s: SeriesStore&, t_start: i64, t_end: i64) -> SeriesAgg {
     if t_start > t_end {
         return SeriesAgg { ok: false, rc: 1, .. };
     }
@@ -33,7 +33,8 @@ fn query_series(s: SeriesStore&, t_start: i64, t_end: i64) -> SeriesAgg {
     var sum: i64 = 0;
     var mn:  i64 = 0;
     var mx:  i64 = 0;
-    for i in 0..s.n {
+    for i in 0..16 {
+        if i >= s.n { break; }
         let t = s.ts[i];
         if t >= t_start && t <= t_end && s.qual[i] == 0 {
             let v = s.val[i];
